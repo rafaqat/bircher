@@ -106,13 +106,14 @@ bircher-capture [--disclaim] record (--out <dir> --key stdin|none | --audio none
   so macOS asks for microphone and system-audio permission for `bircher-capture` itself. Use it when the parent
   is not a bundled app with usage descriptions (`tauri dev`, a terminal). Without permission, a process tap
   delivers digital silence, not an error.
-- The caller. A sidecar from a release runs `record` only for the app. With a team signature, the parent
+- The caller. A sidecar from a release runs each command except `check` only for the app. With a team signature, the parent
   process must have the identifier `app.bircher.notes` or `app.bircher.notes.dev` (Bircher Dev) and a signature
   from the same team. Inside an app
   bundle (`X.app/Contents/MacOS`), the parent process must be the file that `CFBundleExecutable` names. For
-  another parent, and after `--disclaim`, `record` emits the fatal error `caller_refused` and exits with
-  code 2 before it reads stdin or opens a device. A development build, with no team and outside a bundle,
-  records for any program. In a build from `scripts/build-app.sh` with a certificate, macOS also kills the
+  another parent, and after `--disclaim`, the sidecar emits the fatal error `caller_refused` and exits with
+  code 2 before it reads stdin, opens a device, reads the calendar or opens a file. `check` has no such
+  rule: it reads no private data. A development build, with no team and outside a bundle,
+  works for any program. In a build from `scripts/build-app.sh` with a certificate, macOS also kills the
   sidecar at its start, for each command, unless the app starts it (see "Sidecar trust" in
   `architecture.md`). So scripts and tests use the development build.
 - Pause and resume: see "Pause, resume and private spans".

@@ -1,10 +1,10 @@
 import Foundation
 
-/// Which program may start a recording.
+/// Which program may start the sidecar for a command other than `check`.
 ///
-/// macOS charges the audio permissions of a sidecar inside an app bundle to that app, also when another
-/// program starts the sidecar as its own responsible process. So a sidecar from a release records only for
-/// the app: a sidecar with a team signature needs a parent with an app identifier and a signature from that
+/// macOS charges the permissions of a sidecar inside an app bundle to that app, also when another program
+/// starts the sidecar as its own responsible process: the microphone, the meeting audio, the calendar and
+/// the folders. So a sidecar from a release works only for the app: a sidecar with a team signature needs a parent with an app identifier and a signature from that
 /// team, wherever its file is, and a sidecar inside an app bundle needs the app executable of the bundle as
 /// its parent. A development build, with no team and outside a bundle, has only the permissions that the
 /// user gave to it or to the program that started it, so any program may start it.
@@ -18,7 +18,7 @@ public enum CallerRule: Equatable, Sendable {
     /// dev app (`tauri.dev.conf.json`). The core has the same list (`Identity::BUNDLE_IDS`).
     public static let appIdentifiers = ["app.bircher.notes", "app.bircher.notes.dev"]
 
-    /// The code requirement of a parent that may start a recording: one of the app identifiers, and a
+    /// The code requirement of a parent that may start the sidecar: one of the app identifiers, and a
     /// signature from `team`.
     public static func parentRequirement(team: String) -> String {
         let identifiers = appIdentifiers.map { "identifier \"\($0)\"" }.joined(separator: " or ")

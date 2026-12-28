@@ -6,7 +6,7 @@ import Security
 /// Checks the program that started this process against `CallerRule`. The paths come from the kernel, not
 /// from the arguments or the environment, which the caller sets.
 enum Caller {
-    /// Nil when this process may record. Else the reason why it may not.
+    /// Nil when this process may run a command for its parent. Else the reason why it may not.
     static func refusal() -> String? {
         guard let executable = program(of: getpid()) else { return "cannot read the path of the sidecar" }
         guard let signature = ownSignature() else { return "cannot read the signature of the sidecar" }
@@ -22,7 +22,7 @@ enum Caller {
             let parent = getppid()
             guard let parentProgram = program(of: parent) else { return "cannot read the program of the parent process" }
             if let app, !sameFile(parentProgram, app) {
-                return "the parent process is \(parentProgram.path). Only \(app.path) can start a recording"
+                return "the parent process is \(parentProgram.path). Only \(app.path) can start the sidecar"
             }
             return team.flatMap { signatureRefusal(parent: parent, program: parentProgram, team: $0) }
         }

@@ -1212,10 +1212,12 @@ starts it as its own responsible process. Three checks keep the permissions with
   137), for each command, also when the file is a copy or a hard link outside the bundle. macOS reads the
   parent when the sidecar starts, so a program cannot start the sidecar and then replace itself with the
   Bircher executable.
-- The sidecar records only for the app (`CallerRule`, `Caller.swift`). `record` ends with the error
-  `caller_refused` unless the parent process passes: for a sidecar with a team signature, the parent has
+- The sidecar works only for the app (`CallerRule`, `Caller.swift`). Each command except `check` ends with
+  the error `caller_refused` unless the parent process passes: for a sidecar with a team signature, the parent has
   the identifier of the app and a signature from that team; for a sidecar inside an app bundle, the parent
   is the app executable of the bundle. This check also runs in a build that has no launch constraints.
+  It covers `calendar` and `import` too, because the sidecar inside the app also has the calendar
+  permission and the folder permissions of the app. `check` reads no private data and has no such rule.
 - The app runs only its sidecar. A release build ignores `BIRCHER_CAPTURE_BIN` and resolves symlinks in its
   own path. Before each run of the sidecar, an app with a team signature checks the whole sidecar file
   against the identifier `app.bircher.capture` and the team of the running app (`src-tauri/src/trust.rs`).

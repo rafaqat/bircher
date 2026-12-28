@@ -145,10 +145,6 @@ func watchPower(clock: SessionClock, supervisors: [SourceSupervisor], emitter: E
 }
 
 func record(_ args: Arguments, emitter: Emitter) async -> Int32 {
-    if let reason = Caller.refusal() {
-        emitter.emit(Events.Failure(code: "caller_refused", message: reason, fatal: true))
-        return 2
-    }
     let tracks = (args["tracks"] ?? "mic,system").split(separator: ",").map(String.init)
     guard let model = ModelChoice(rawValue: args["model"] ?? "ultra") else {
         emitter.emit(Events.Failure(code: "bad_arguments", message: "unknown --model", fatal: true))
@@ -523,6 +519,14 @@ enum BircherCapture {
         }
         let args = Arguments(argv)
         let emitter = Emitter()
+        // A sidecar inside the app has the permissions of the app: the microphone, the meeting audio, the
+        // calendar and the folders. So each command that can use one runs only for the app
+        // (docs/architecture.md, "Sidecar trust"). `check` uses none, and build-app.sh starts it to see
+        // that macOS enforces the launch constraints.
+        if args.command != "check", let reason = Caller.refusal() {
+            emitter.emit(Events.Failure(code: "caller_refused", message: reason, fatal: true))
+            exit(2)
+        }
         let code: Int32
         switch args.command {
         case "record": code = await record(args, emitter: emitter)
