@@ -1,0 +1,33 @@
+# Call with Northwind about the renewal
+You: Thanks for making the time, both of you. I wanted to check in before the renewal.
+Speaker A: Sure. Happy to. We have a few things on our side as well.
+Speaker B: Yeah, mostly about the export feature.
+You: Go ahead.
+{sso} Speaker B: So our security team now requires single sign-on for every vendor. We can't roll you out to the other departments until you support it.
+You: Understood. SSO is on our roadmap, but I can't give you a date today.
+{ssoq} Speaker A: Do you know if it will be this quarter or next?
+{ssoq} You: I honestly don't know. I'd have to ask engineering.
+{export} Speaker B: The other thing. It would be really helpful if the export could include the audit log. Could you add that?
+{pass} You: I'll pass that on to the product team. I can't promise anything on that one.
+Speaker A: Fair enough.
+Speaker A: On the renewal itself. What's the price going to be for next year?
+You: The list price goes up by five percent, but for you we'll keep this year's price if you sign for two years.
+Speaker A: Okay. That's reasonable. Does the two year deal include the premium support?
+You: Yes, premium support is included.
+{renew} Speaker A: Good. Then we'll go with the two year renewal at the current price.
+{renew} You: Great. Two years at the current price. I'll take that as agreed.
+{contract} You: I will send the contract over by the end of this week.
+{deadline} Speaker A: Please do. Our procurement deadline is June 30, after that we need a new approval.
+You: Noted. You'll have it well before then.
+Speaker B: Thanks. And say hi to Daniel for us.
+You: Will do. Talk soon.
+{ssoq} note: Ask Sam whether SSO can make Q3
+note: They seemed happy with support overall
+== gold
+sso blocker owner=- due=- :: No SSO blocks the rollout to other departments.
+ssoq open_question|action owner=* due=- :: Whether SSO comes this quarter or next. Not answered. The note of the user makes it a task, so an action from the note is also correct.
+export proposal owner=- due=- :: The customer asks for the audit log in the export. No promise. Not a decision.
+pass action owner=You due=- :: You pass the export request to the product team.
+renew decision owner=- due=- :: Two year renewal at the current price.
+contract action owner=You due=end of this week :: You send the contract.
+deadline date owner=- due=- :: Procurement deadline June 30.

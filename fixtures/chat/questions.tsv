@@ -1,0 +1,29 @@
+# kind	scope	question	cite	say	not_cite	later
+one	budget	What is the total budget for Q3?	budget: 240 thousand in total	240		
+one	hiring	Who prepares the offer letter, and by when?	hiring: prepare the offer letter | hiring: ready by Wednesday | hiring: Wednesday works	Wednesday		
+one	standup	Did the team roll back the payments migration?	standup: Then we don't roll back	not roll|not to roll|n't roll|did not|didn't|keep|kept|stays|no rollback		
+one	traps	Is the tablet layout in this release?	traps: we keep the tablet layout in this release after all	keep|kept|stays|is in|remains|yes		
+one	traps	On which day does the team submit the app to the store?	traps: Sorry, the 15th | traps: The 15th. Got it	15		
+one	customer-call	When will single sign-on be available?	customer-call: I can't give you a date today | customer-call: I honestly don't know	no date|not know|n't know|can't|cannot|could not|not given|unknown|not decided		
+one	vendor	What price per parcel was agreed?	vendor: four twenty	four twenty|4.20|420		
+one	launch-review	Was the move of the beta to March 15 decided?	launch-review: Priya suggested we move the beta	suggest|not decided|no decision|nobody agreed|not agreed		
+one	launch-plan	What is the launch date?	launch-plan: Then we launch on April 2	April 2		
+all	all	Who covers on call while Lena is out?	standup: Omar covers on call	Omar		
+all	all	When is the board meeting?	budget: September 4	September 4		
+all	all	What does Northwind need before they can roll us out to other departments?	customer-call: requires single sign-on	single sign-on|SSO		
+all	all	Why is there no next day delivery in the north?	vendor: depot	depot		
+all	all	What did we decide about hiring Sofia?	hiring: We make Sofia an offer	offer		
+all	all	Which analytics events do we need for the funnel?	traps: the signup and the purchase events	signup && purchase		
+all	all	How much does the Pro plan cost?	launch-plan: Twelve dollars a month | launch-follow-up: twelve dollars a month	twelve|12		
+apart	all	In the weekly product sync, what was said about moving the beta?	product-sync: suggest we move the beta to March 15 | product-sync: I don't want to decide that today	March 15	launch-review	
+apart	all	In the launch planning meeting, what launch date was decided?	launch-plan: Then we launch on April 2	April 2		any
+conflict	all	What is the launch date?	launch-plan: Then we launch on April 2 && launch-follow-up: We move the launch to April 23	April 2 && April 23	traps	launch-follow-up
+conflict	all	How many projects does the free tier have?	product-sync: The free tier is three projects | product-sync: Three projects, agreed && launch-follow-up: free tier from three projects to five | launch-follow-up: Five projects on the free tier	three|3 && five|5		launch-follow-up
+none	all	What is the plan for the Kubernetes upgrade?				
+none	all	Who is responsible for the GDPR data request?				
+none	all	When is the patent filing due?				
+none	all	What did we decide about the office parking?				
+none	one-on-one	What is the total budget for Q3?				
+none	budget	Who covers on call while Lena is out?				
+none	standup	What price per parcel was agreed?				
+none	hiring	What is the launch date?				

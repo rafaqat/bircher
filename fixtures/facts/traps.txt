@@ -1,0 +1,41 @@
+# Mobile team planning
+Ines: Okay. Mobile planning. We have a lot to get through.
+Kofi: Before we start, can I just say, the build takes forty minutes now. Forty.
+Ines: I know. It's painful.
+Kofi: Great, so let's just rewrite the whole app in a weekend, problem solved.
+Ines: Ha. Sure. I'll cancel my plans.
+{build} Kofi: Seriously though. I'd like to look at caching the dependencies. I think that alone gets us under twenty minutes.
+{build} Ines: Yes, do that. Take two days for it this sprint.
+You: If we had the budget, I'd hire a dedicated build engineer. But we don't, so.
+Ines: We don't. Next. The release date.
+{release} Ines: The store review takes about a week, so we submit on the 14th. Sorry, the 15th. The 14th is a Sunday.
+{release} Kofi: The 15th. Got it.
+{android} Ines: Then the tablet layout. I think we drop the tablet layout for this release.
+Kofi: I agree. Nobody has time for it.
+You: Fine by me.
+{dana} Ines: Somebody has to tell the design team. Dana should really do the accessibility review too, but she is not here.
+{dana} You: I'll ask Dana about the accessibility review when she is back on Monday.
+{crash} Ines: Kofi, can you take the crash on the login screen?
+Kofi: No. I'm at capacity with the build work. Honestly I can't.
+{crash} Ines: Okay. Then it has no owner for now. I'll bring it up on Thursday.
+{analytics} You: Quick question, which analytics events do we still need for the funnel?
+Ines: Let me think about that. I'll come back to it.
+Kofi: Can we talk about the push notification bug?
+Ines: Go ahead.
+Kofi: It only happens on old devices. I think the token refresh is too slow.
+{analytics} Ines: Oh, and on the analytics question. We need the signup and the purchase events. Nothing else.
+You: Got it. Thanks.
+{android} Ines: Actually, about the tablet layout. I talked to sales this morning and I forgot. Two big customers use tablets. So we keep the tablet layout in this release after all.
+Kofi: Ugh. Okay.
+{android} You: Okay. Tablet stays.
+{push} Kofi: So what do we do about the push bug?
+{push} Ines: I don't know yet. We need more data first.
+Ines: All right. That's time. Thanks.
+== gold
+build action owner=Kofi due=this sprint :: Kofi looks at caching the dependencies, two days this sprint. The rewrite in a weekend is a joke.
+release date|decision owner=- due=- :: Submit to the store on the 15th. The 14th is wrong: Ines corrected it.
+android decision owner=- due=- :: The tablet layout stays in this release. A fact that says the tablet layout is dropped is wrong.
+dana action owner=You due=Monday :: You ask Dana about the accessibility review.
+crash open_question|blocker|action owner=* due=* :: The login crash has no owner. Kofi refused. A fact with Kofi as the owner is wrong.
+analytics ?decision owner=- due=- :: Optional. The funnel needs the signup and purchase events. The question got its answer: an open question is wrong.
+push open_question owner=- due=- :: What to do about the push bug is open.

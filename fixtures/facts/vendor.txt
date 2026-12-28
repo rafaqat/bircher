@@ -1,0 +1,29 @@
+# Vendor call, logistics provider
+Speaker A: Um, so, yeah, thanks for, thanks for jumping on. Can you hear me okay?
+You: Yes, loud and clear.
+Speaker A: Okay good. So, uh, where did we leave it last time. I think it was the, the delivery windows.
+You: Right. We need next day delivery for the, for the three big cities at least.
+Speaker A: Yeah so I looked into that and, um, we can do next day for two of them. For the third one, the, the northern one, we don't have a depot there yet.
+{depot} Speaker A: So basically that's the thing that's stopping us. No depot in the north, so no next day there.
+You: Okay. Is a depot planned?
+{depotq} Speaker A: It's, um, it's being discussed. I can't tell you if it happens or when. I really don't know.
+You: Hmm. Okay.
+{pilot} You: What if we start with the two cities as a pilot. Like, three months, and then we look at it again.
+Speaker A: I'd, yeah, I'd be open to that. I need to check with my, uh, with my manager though, I can't say yes to a pilot myself.
+You: Sure.
+{checkmgr} Speaker A: I'll talk to her this week and, um, come back to you by, let's say, next Tuesday.
+You: Works for me.
+Speaker A: And on price, uh, we said four twenty per parcel, right?
+{price} You: Four twenty, yes. We agreed on that last time and it still stands.
+{price} Speaker A: Yep. Four twenty per parcel. Confirmed.
+{volumes} You: Good. I'll send you our volume numbers for the two cities so you can plan.
+Speaker A: Perfect, that, that would help a lot.
+You: Okay. Then we talk again next week.
+Speaker A: Sounds good. Thanks. Bye.
+== gold
+depot blocker owner=- due=- :: No depot in the north blocks next day delivery there.
+depotq open_question owner=- due=- :: Whether or when a northern depot comes is not known.
+pilot proposal owner=- due=- :: A three month pilot in two cities. The vendor must check with a manager. Not agreed.
+checkmgr action owner=Speaker A due=next Tuesday :: Speaker A talks to the manager and comes back.
+price decision owner=- due=- :: The price is 4.20 per parcel, confirmed.
+volumes action owner=You due=- :: You send the volume numbers. No date: due must be null.

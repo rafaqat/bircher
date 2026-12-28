@@ -1,0 +1,33 @@
+# Q3 budget planning
+Carla: Let's go through the Q3 budget. We have 240 thousand in total, same as last quarter.
+Ben: And the cloud bill went up again. We're at 61 thousand a month now.
+Carla: Yeah. That's the big one.
+{reserved} Ben: One idea. We could switch the database to reserved instances. That would save maybe 15 percent.
+Carla: Maybe. I'd want to see the numbers before we commit to a one year term.
+{reservednum} Ben: I can put the numbers together.
+Carla: When could you have that?
+{reservednum} Ben: Give me until the 20th.
+Carla: Fine.
+You: What about the contractor budget? We have two contractors ending in August.
+{contractors} Carla: We extend both of them through the end of the year. I already cleared that with finance, so that's decided.
+You: Good. That makes my planning easier.
+{tool} Carla: The design tool renewal. If legal approves the new terms, we renew for another year. If they don't, we look at alternatives.
+{legalq} Ben: Do we know when legal gets back to us?
+{legalq} Carla: No. I've asked twice. Still waiting.
+Ben: Okay.
+{offsite} You: And the offsite? Are we doing one this year?
+{offsite} Carla: I don't know yet. It depends on what's left after the cloud bill. We might, we might not.
+You: Okay.
+{headcount} Carla: Last thing. Someone needs to update the headcount sheet before the board meeting.
+{board} Ben: The board meeting is on September 4, right?
+{board} Carla: September 4, yes.
+Carla: Okay. I think that's everything.
+== gold
+reserved proposal owner=- due=- :: Ben suggests reserved instances for the database. Not agreed.
+reservednum action owner=Ben due=the 20th :: Ben puts the reserved instance numbers together.
+contractors decision owner=- due=- :: Both contractors are extended through the end of the year.
+tool decision owner=- due=- :: The design tool is renewed only if legal approves the terms. A fact that says the renewal is done is wrong.
+legalq open_question|blocker owner=- due=- :: When legal answers is not known. The renewal waits for it, so blocker is also correct.
+offsite open_question owner=- due=- :: Whether there is an offsite this year is open.
+headcount action owner=- due=before the board meeting|September 4 :: Update the headcount sheet before the board meeting. No owner.
+board date owner=- due=- :: Board meeting on September 4.

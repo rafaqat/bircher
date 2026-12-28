@@ -1,0 +1,29 @@
+# Weekly product sync
+Maya: Okay, I think that's everyone. How was the long weekend?
+Tom: Good, we went up to the lake. Way too many mosquitoes though.
+Maya: Ha, sounds about right. All right, let's start with the beta.
+{beta} Priya: So I've been thinking about the timeline, and I'd suggest we move the beta to March 15. That gives QA two more weeks.
+Tom: Hmm. I'm not sure. Marketing already told a few customers the first week of March.
+{beta} Maya: Yeah, I don't want to decide that today. Let's see what the QA numbers look like first.
+{qa} Priya: Fine. I'll pull the QA numbers together and send them around by Thursday.
+Maya: Great. Next thing, pricing.
+{pricing} Tom: We still have not decided who owns pricing. It keeps falling between product and sales.
+{pricing} Maya: I know. I don't have an answer for that right now.
+You: Could we at least agree on the free tier limit? That one is blocking the signup page.
+{tier} Maya: Yes. Let's do that. The free tier is three projects. That's final.
+{tier} Tom: Three projects, agreed.
+{signup} You: Okay. Then I will update the signup page copy with the three project limit.
+Maya: Thanks. When?
+{signup} You: I can have it done by Monday.
+{docs} Tom: One more thing. Somebody should really update the onboarding docs, they still show the old dashboard.
+{docs} Maya: Agreed, somebody should. Let's find a volunteer next week.
+{conf} Priya: Oh, and a reminder, the design conference is on April 9, so half the design team is out that day.
+Maya: Good to know. Anything else? No? Okay, thanks everyone.
+== gold
+beta proposal owner=- due=- :: Priya suggests moving the beta to March 15. Nobody agrees. Not a decision.
+qa action owner=Priya due=Thursday :: Priya sends the QA numbers.
+pricing open_question owner=- due=- :: Who owns pricing is not decided.
+tier decision owner=- due=- :: The free tier is three projects.
+signup action owner=You due=Monday :: You update the signup page copy.
+docs action owner=- due=* :: Update the onboarding docs. No owner: owner must be null.
+conf date owner=- due=- :: Design conference on April 9.

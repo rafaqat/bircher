@@ -1,0 +1,384 @@
+{
+  "meeting": {
+    "id": "01M8DCZYRW9VPW77XK6MYNBKB8",
+    "title": "Echo check",
+    "createdAtMs": 1795746167580,
+    "startedAtMs": 1795746167842,
+    "endedAtMs": 1795746177714,
+    "timezone": "Europe/London",
+    "state": "stopped",
+    "audioDir": "/tmp/bircher-fixture",
+    "recordingMode": "recoverable",
+    "audio": {
+      "state": "kept",
+      "deleteAfterMs": 1796350977714
+    }
+  },
+  "revision": {
+    "id": 1,
+    "number": 1,
+    "source": "live",
+    "asrModel": "parakeet-ultra",
+    "createdAtMs": 1795746167581
+  },
+  "segments": [
+    {
+      "id": "seg_01M8DD021FS8XSKF03ZMSJ7VPB",
+      "track": "mic",
+      "startS": 1.52,
+      "endS": 4.96,
+      "text": "Priya suggested we move the beta to March 15.",
+      "words": [
+        {
+          "w": "Priya",
+          "s": 1.52,
+          "e": 2.4,
+          "c": 0.72
+        },
+        {
+          "w": "suggested",
+          "s": 2.4,
+          "e": 2.88,
+          "c": 1.0
+        },
+        {
+          "w": "we",
+          "s": 2.88,
+          "e": 3.04,
+          "c": 1.0
+        },
+        {
+          "w": "move",
+          "s": 3.04,
+          "e": 3.2,
+          "c": 1.0
+        },
+        {
+          "w": "the",
+          "s": 3.2,
+          "e": 3.36,
+          "c": 1.0
+        },
+        {
+          "w": "beta",
+          "s": 3.36,
+          "e": 3.68,
+          "c": 1.0
+        },
+        {
+          "w": "to",
+          "s": 3.68,
+          "e": 3.84,
+          "c": 1.0
+        },
+        {
+          "w": "March",
+          "s": 3.84,
+          "e": 4.24,
+          "c": 1.0
+        },
+        {
+          "w": "15.",
+          "s": 4.32,
+          "e": 4.96,
+          "c": 1.0
+        }
+      ],
+      "closed": true
+    },
+    {
+      "id": "seg_01M8DD021F0YTQAXGX1SJSD5VK",
+      "track": "system",
+      "startS": 1.52,
+      "endS": 4.88,
+      "text": "Priya suggested we move the beta to March 15.",
+      "words": [
+        {
+          "w": "Priya",
+          "s": 1.52,
+          "e": 2.32,
+          "c": 0.79
+        },
+        {
+          "w": "suggested",
+          "s": 2.32,
+          "e": 2.8,
+          "c": 1.0
+        },
+        {
+          "w": "we",
+          "s": 2.8,
+          "e": 2.96,
+          "c": 1.0
+        },
+        {
+          "w": "move",
+          "s": 2.96,
+          "e": 3.12,
+          "c": 1.0
+        },
+        {
+          "w": "the",
+          "s": 3.12,
+          "e": 3.28,
+          "c": 1.0
+        },
+        {
+          "w": "beta",
+          "s": 3.28,
+          "e": 3.68,
+          "c": 1.0
+        },
+        {
+          "w": "to",
+          "s": 3.68,
+          "e": 3.84,
+          "c": 1.0
+        },
+        {
+          "w": "March",
+          "s": 3.84,
+          "e": 4.16,
+          "c": 1.0
+        },
+        {
+          "w": "15.",
+          "s": 4.32,
+          "e": 4.88,
+          "c": 0.95
+        }
+      ],
+      "closed": true
+    },
+    {
+      "id": "seg_01M8DD03YH173Z1NJXW89CYYSC",
+      "track": "mic",
+      "startS": 6.16,
+      "endS": 8.8,
+      "text": "We have not decided who owns pricing.",
+      "words": [
+        {
+          "w": "We",
+          "s": 6.16,
+          "e": 6.48,
+          "c": 1.0
+        },
+        {
+          "w": "have",
+          "s": 6.48,
+          "e": 6.72,
+          "c": 1.0
+        },
+        {
+          "w": "not",
+          "s": 6.72,
+          "e": 6.88,
+          "c": 1.0
+        },
+        {
+          "w": "decided",
+          "s": 6.88,
+          "e": 7.44,
+          "c": 1.0
+        },
+        {
+          "w": "who",
+          "s": 7.44,
+          "e": 7.6,
+          "c": 1.0
+        },
+        {
+          "w": "owns",
+          "s": 7.6,
+          "e": 8.08,
+          "c": 1.0
+        },
+        {
+          "w": "pricing.",
+          "s": 8.08,
+          "e": 8.8,
+          "c": 0.96
+        }
+      ],
+      "closed": true
+    },
+    {
+      "id": "seg_01M8DD03YTDE3HZBQG7C2489W6",
+      "track": "system",
+      "startS": 6.16,
+      "endS": 9.52,
+      "text": "We have not decided who owns pricing.",
+      "words": [
+        {
+          "w": "We",
+          "s": 6.16,
+          "e": 6.48,
+          "c": 1.0
+        },
+        {
+          "w": "have",
+          "s": 6.48,
+          "e": 6.72,
+          "c": 1.0
+        },
+        {
+          "w": "not",
+          "s": 6.72,
+          "e": 6.88,
+          "c": 1.0
+        },
+        {
+          "w": "decided",
+          "s": 6.88,
+          "e": 7.44,
+          "c": 1.0
+        },
+        {
+          "w": "who",
+          "s": 7.44,
+          "e": 7.6,
+          "c": 1.0
+        },
+        {
+          "w": "owns",
+          "s": 7.6,
+          "e": 8.08,
+          "c": 1.0
+        },
+        {
+          "w": "pricing.",
+          "s": 8.08,
+          "e": 9.52,
+          "c": 0.74
+        }
+      ],
+      "closed": true
+    },
+    {
+      "id": "seg_01M8DD05XHNG198GPRSA1VAYFK",
+      "track": "mic",
+      "startS": 10.72,
+      "endS": 13.84,
+      "text": "I can send the revised proposal by Friday.",
+      "words": [
+        {
+          "w": "I",
+          "s": 10.72,
+          "e": 11.04,
+          "c": 1.0
+        },
+        {
+          "w": "can",
+          "s": 11.04,
+          "e": 11.36,
+          "c": 1.0
+        },
+        {
+          "w": "send",
+          "s": 11.36,
+          "e": 11.6,
+          "c": 1.0
+        },
+        {
+          "w": "the",
+          "s": 11.6,
+          "e": 11.76,
+          "c": 1.0
+        },
+        {
+          "w": "revised",
+          "s": 11.76,
+          "e": 12.24,
+          "c": 1.0
+        },
+        {
+          "w": "proposal",
+          "s": 12.24,
+          "e": 12.8,
+          "c": 1.0
+        },
+        {
+          "w": "by",
+          "s": 12.8,
+          "e": 12.96,
+          "c": 1.0
+        },
+        {
+          "w": "Friday.",
+          "s": 12.96,
+          "e": 13.84,
+          "c": 1.0
+        }
+      ],
+      "closed": true
+    }
+  ],
+  "gaps": [],
+  "notes": {
+    "id": 1,
+    "number": 1,
+    "docJson": {
+      "content": [
+        {
+          "attrs": {
+            "blockId": "b0",
+            "level": 2,
+            "typedAt": null
+          },
+          "content": [
+            {
+              "text": "Launch review",
+              "type": "text"
+            }
+          ],
+          "type": "heading"
+        },
+        {
+          "attrs": {
+            "blockId": "b1",
+            "typedAt": 1795746180842
+          },
+          "content": [
+            {
+              "text": "I send the proposal Friday",
+              "type": "text"
+            }
+          ],
+          "type": "paragraph"
+        }
+      ],
+      "type": "doc"
+    },
+    "blocks": [
+      {
+        "blockId": "b0",
+        "typedAtS": null,
+        "text": "Launch review"
+      },
+      {
+        "blockId": "b1",
+        "typedAtS": 13.0,
+        "text": "I send the proposal Friday"
+      }
+    ],
+    "createdAtMs": 1795746177714
+  },
+  "evidence": [
+    {
+      "blockId": "b1",
+      "segmentId": "seg_01M8DD03YTDE3HZBQG7C2489W6",
+      "kind": "typed_during"
+    },
+    {
+      "blockId": "b1",
+      "segmentId": "seg_01M8DD05XHNG198GPRSA1VAYFK",
+      "kind": "typed_during"
+    }
+  ],
+  "enhanced": null,
+  "enhanceJob": null,
+  "echoes": {
+    "seg_01M8DD021FS8XSKF03ZMSJ7VPB": "seg_01M8DD021F0YTQAXGX1SJSD5VK",
+    "seg_01M8DD03YH173Z1NJXW89CYYSC": "seg_01M8DD03YTDE3HZBQG7C2489W6"
+  }
+}

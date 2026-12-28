@@ -1,0 +1,14 @@
+# Talk: speech recognition on the laptop
+Speaker A: Thanks for coming. I have twenty minutes, so let's start. A joke first: my laptop fan is the loudest speaker in this room.
+Speaker A: For two years we sent every meeting recording to a server for transcription. Last spring we moved all of it onto the laptop. This talk is about what we learned.
+Speaker A: The first thing we learned is that the model was never the hard part. A small speech model on a current laptop chip is fast enough. It transcribes an hour of audio in under two minutes.
+Speaker A: The hard part was the audio. Echo from the speakers gets into the microphone, and then every sentence shows up twice. We spent more time on echo than on anything else.
+Speaker A: The second thing: people forgive a wrong word, but they do not forgive a missing minute. So we write the audio to disk first and transcribe second. If the app crashes, the recording is still there.
+Speaker A: Now some advice. If you build this, measure on real meetings from day one. Our test recordings were clean, and they told us nothing about a kitchen with a dishwasher.
+Speaker A: And do not ask users to pick a model. Pick one, and make it work.
+Speaker A: Where does this go? I think that within two years a laptop will also write the summary locally, at a quality that people accept. The models get smaller faster than the meetings get longer.
+Speaker A: I also expect that the operating systems will make capture of meeting audio a normal permission, like the camera.
+Speaker A: One thing we have not solved is who the speakers are. We can say speaker one and speaker two. How to put a name on a voice without a voice database, we do not know.
+Speaker B: Question from the back. Did the battery suffer?
+Speaker A: Less than we feared. About four percent for an hour of recording.
+Speaker A: That's my time. Thank you.

@@ -1,0 +1,23 @@
+# One-to-one with Dana
+Dana: Hi. How was the long weekend?
+You: Good. We went hiking. My legs still hurt.
+Dana: Ha. Okay, what's new on your side?
+You: The billing export migration is done. The last customer moved over on Tuesday and we turned the old job off.
+Dana: Great. And the mobile release?
+You: That one slipped by a week. The app review rejected the build because of the new permission text, so we sent it again yesterday.
+Dana: Okay, a week is fine. By the way, the write-up you did for the outage in March was excellent. Clear timeline, no blame. I sent it to the other teams as an example.
+You: Thank you. That is nice to hear.
+Dana: One thing I want you to work on. You take almost every code review yourself. It makes you the bottleneck, and the others don't learn the payment code.
+You: Yeah. I know. It is hard to let go of.
+Dana: Send me the list of reviews you could hand over, and we look at it together.
+You: Okay. I'll send you that list by Friday.
+Dana: Good. Now, the search project next quarter. I'd like you to lead it. Do you want to?
+You: Yes. I want that.
+Dana: Then it's settled. You lead search from January.
+You: One question. Does my promotion case go in this cycle?
+Dana: I don't know yet. The committee has not set the dates. I'll tell you when I hear.
+You: Okay.
+Dana: Also, you could give a talk at the internal conference in spring. Think about it.
+You: Maybe. I'll think about it.
+Dana: And I'll talk to Marco about the on-call rota, so that you are not on call in the first weeks of the search project.
+You: Thanks, Dana.

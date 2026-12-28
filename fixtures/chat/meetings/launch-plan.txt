@@ -1,0 +1,12 @@
+# Launch planning
+day: 0
+Maya: Okay. Launch date. Where did we land?
+Tom: Marketing wants the first week of April.
+Maya: Then we launch on April 2. That's decided.
+Priya: April 2 works for QA if the sync bug is fixed by then.
+Maya: Good. Tom, you tell marketing.
+Tom: Will do. I'll tell them today.
+You: What about the price for the Pro plan?
+Maya: Twelve dollars a month. We agreed on that with sales last week.
+You: Okay. Twelve dollars.
+Maya: And the launch party is at the office, nothing fancy.

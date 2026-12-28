@@ -1,0 +1,15 @@
+KokoroANE — English Kokoro-82M on Core ML with Neural Engine placement, for ReadAloud.
+
+This package contains code derived from FluidAudio (https://github.com/FluidInference/FluidAudio),
+Copyright FluidInference, licensed under the Apache License 2.0 (see LICENSE-FluidAudio),
+at commit 0b1f46289fe27d95b5e66ad8be46e64f5ee02ae7 (v0.17.5). FluidAudio's KokoroAne pipeline is itself derived from
+laishere/kokoro-coreml (https://github.com/laishere/kokoro-coreml, Apache-2.0).
+
+Changes from upstream: English only (Mandarin, Japanese, Spanish, and French removed);
+FluidAudio's download stack replaced by a pinned, SHA-256-checked manifest
+(Assets/KokoroAneAssets.swift, Assets/KokoroAneManifest.swift); NeMo binary text normalization
+removed (Swift baseline normalizer only); G2P model takes an explicit directory instead of a
+shared singleton; added prepare()/warmUp() for app onboarding; logging via os.Logger.
+
+Model files (downloaded at runtime, not bundled): FluidInference/kokoro-82m-coreml at revision
+006395f65025af251858b1ab0a7178a6a1e73f9f, Apache-2.0, derived from hexgrad/Kokoro-82M (Apache-2.0).

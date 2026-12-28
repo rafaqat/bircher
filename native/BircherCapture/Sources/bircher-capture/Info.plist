@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>app.bircher.capture</string>
+    <key>CFBundleName</key>
+    <string>bircher-capture</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Bircher records your side of the meeting to transcribe it on this Mac.</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Bircher records the meeting audio to transcribe it on this Mac.</string>
+</dict>
+</plist>

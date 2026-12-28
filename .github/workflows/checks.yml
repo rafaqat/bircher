@@ -1,0 +1,90 @@
+# Runs the checks that CONTRIBUTING.md names, on each push to master and on each pull request.
+#
+# The tool versions are the ones the project is checked with by hand. To move to a newer Xcode, Rust or pnpm,
+# change the version here in a pull request of its own.
+name: Checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Build and test
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode 26.3, Rust 1.99.0 and pnpm 12.21.0
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_26.3.app
+          rustup toolchain install 1.99.0 --profile minimal --component clippy
+          rustup default 1.99.0
+          npm install --global pnpm@12.21.0
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+            native/BircherCapture/.build
+          key: checks-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock', 'native/BircherCapture/Package.resolved') }}
+          restore-keys: checks-${{ runner.os }}-
+
+      - name: Install the packages of the UI
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the capture sidecar
+        run: scripts/build-sidecar.sh
+
+      - name: Test the capture sidecar
+        run: swift test --package-path native/BircherCapture
+
+      - name: Test the UI
+        run: pnpm test
+
+      - name: Build the UI
+        run: pnpm build
+
+      - name: Test the core
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Lint the core
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+
+  sign-off:
+    name: Each commit has a Signed-off-by line
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read the commits of the pull request
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for commit in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if ! git log -1 --format=%B "$commit" | grep -q '^Signed-off-by: .* <.*>$'; then
+              echo "::error::Commit $commit has no Signed-off-by line. See CONTRIBUTING.md, \"Licence of your contribution\"."
+              missing=1
+            fi
+          done
+          exit "$missing"

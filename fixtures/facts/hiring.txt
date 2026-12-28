@@ -1,0 +1,28 @@
+# Debrief on the backend candidate
+Nadia: So. Everyone has met Sofia now. Let's go around. Who wants to start?
+Speaker C: I did the system design round. She was strong. She asked the right questions before drawing anything.
+You: Same on the coding round. Clean solution, and she tested it without me asking.
+Nadia: Any concerns?
+Speaker C: Only that she has not worked with our queue system. But she'll learn that in a month.
+Nadia: I agree. So, are we all a yes?
+You: Yes from me.
+Speaker C: Yes.
+{offer} Nadia: Then it's decided. We make Sofia an offer.
+{band} Speaker C: I think we should go above the band for her. She has another offer, she told me.
+{greg} Nadia: I can't do that on my own. I'd need approval from Greg, and he is out this week.
+Speaker C: Okay. It was just a thought.
+{start} You: Do we know when she could start?
+{start} Nadia: She didn't say. I forgot to ask.
+{call} Nadia: I'll call her tomorrow to tell her the good news, and I'll ask about the start date then.
+{letter} You: Do you want me to prepare the offer letter?
+{letter} Nadia: Yes please. Can you have it ready by Wednesday?
+{letter} You: Wednesday works.
+Nadia: Perfect. And thanks, both of you, for making time for the interviews.
+Speaker C: Of course.
+== gold
+offer decision owner=- due=- :: Make Sofia an offer.
+band proposal owner=- due=- :: Speaker C suggests going above the salary band. Not approved. Not a decision.
+greg ?blocker owner=- due=- :: Optional. Greg must approve a higher salary and is out. The reason why the suggestion is not agreed.
+start open_question owner=- due=- :: Sofia's start date is not known.
+call action owner=Nadia due=tomorrow :: Nadia calls Sofia.
+letter action owner=You due=Wednesday :: You prepare the offer letter.

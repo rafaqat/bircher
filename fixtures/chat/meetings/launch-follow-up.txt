@@ -1,0 +1,11 @@
+# Launch follow-up
+day: 14
+Maya: Bad news first. QA found that the sync bug loses data in some cases.
+Priya: We need three more weeks to fix it and test it again.
+Maya: Then we can't launch on April 2. We move the launch to April 23. That's final.
+Tom: Marketing will not be happy. I'll tell them this afternoon.
+You: Does the Pro price change?
+Maya: No. The Pro plan stays at twelve dollars a month.
+Tom: One more change. We raise the free tier from three projects to five. Sales asked for it and I agreed with Maya yesterday.
+Maya: Yes. Five projects on the free tier from now on.
+You: Okay. I will update the signup page again.

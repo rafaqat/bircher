@@ -1,0 +1,32 @@
+# Platform standup
+Lena: Morning. Quick round. Omar, you first.
+Omar: Yesterday I finished the retry logic for the importer. Today I'm on the dashboards.
+{cert} Omar: I'm blocked on the staging deploy though. The certificate for staging expired and I don't have access to renew it.
+{certfix} Lena: I have access. I'll renew the staging certificate right after this call.
+Omar: Thanks.
+Lena: Jules?
+Jules: The payments migration ran last night. We saw error rates go up for about ten minutes.
+Lena: How bad?
+Jules: Two percent of checkouts failed. It recovered on its own.
+Lena: Okay. I think we should roll back the migration to be safe.
+Jules: Honestly I'd rather not. The errors came from the cache warming up, not from the migration itself. I checked the logs.
+Lena: You're sure?
+Jules: Pretty sure. If we roll back we have to warm the cache again next time and we get the same spike.
+{keep} Lena: All right. Then we don't roll back. We keep the migration in place.
+{monitor} Jules: I'll watch the error rate through today and post an update in the channel tonight.
+Lena: Good. You?
+{indexing} You: I'm still on the search indexing. Nothing blocking. Should be in review tomorrow.
+{vacation} Lena: Great. Oh, heads up, I'm out from the 12th to the 16th. Omar covers on call.
+Omar: Yep.
+{flaky} Jules: Does anyone know why the integration tests are so flaky this week?
+Omar: No idea.
+Lena: Me neither. Let's keep an eye on it.
+Lena: Okay, that's it. Thanks.
+== gold
+cert blocker owner=- due=- :: The expired staging certificate blocks the staging deploy.
+certfix action owner=Lena due=* :: Lena renews the staging certificate. "Right after this call" is a due day or is none.
+keep decision owner=- due=- :: The migration stays. The earlier idea of a rollback was taken back: a rollback decision is wrong.
+monitor action owner=Jules due=tonight :: Jules watches the error rate and posts an update.
+indexing ?date owner=- due=- :: Optional. A status report: search indexing goes to review tomorrow. Not counted as right or wrong.
+vacation date owner=- due=- :: Lena is out from the 12th to the 16th.
+flaky open_question owner=- due=- :: Why the integration tests are flaky. Nobody knows.

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+.build/
+*.pcm
+*.pcm.enc
+.dev-data/
+.DS_Store
+src-tauri/binaries/
+src-tauri/gen/schemas/
+__pycache__/

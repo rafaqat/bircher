@@ -1,0 +1,1340 @@
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --sidebar: #f4f2ed;
+  --line: #e8e5de;
+  --text: #22211e;
+  --muted: #8b877e;
+  --faint: #b5b1a7;
+  --accent: #3f7a5c;
+  --accent-soft: #e6f0ea;
+  --record: #d24d43;
+  --warn-bg: #fdf3e1;
+  --warn-text: #8a5a12;
+  --error-bg: #fbe9e7;
+  --error-text: #9b2c22;
+  --highlight: #fff3c4;
+  --you: #3f7a5c;
+  --them: #4f6b9a;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  height: 100%;
+}
+
+/* Sidebar */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  min-height: 0;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 14px 12px 18px;
+}
+
+.brand {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.new-meeting {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.new-meeting:hover {
+  border-color: var(--faint);
+}
+
+.new-meeting:disabled {
+  color: var(--faint);
+  border-color: var(--line);
+}
+
+.sidebar-actions {
+  display: flex;
+  gap: 5px;
+  margin-left: 8px;
+}
+
+.sidebar-actions .new-meeting {
+  padding: 4px 7px;
+}
+
+.import-status {
+  margin: 0 18px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.banner p {
+  margin: 0;
+}
+
+.banner p + p {
+  margin-top: 4px;
+}
+
+.meeting-list {
+  overflow-y: auto;
+  padding: 4px 8px 16px;
+}
+
+.meeting-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 2px;
+}
+
+.meeting-item:hover {
+  background: rgba(0, 0, 0, 0.035);
+}
+
+.meeting-item.is-selected {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.meeting-item-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.meeting-item-date {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.search-box {
+  margin: 0 10px 8px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.folders {
+  margin: 0 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.folder-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.folder-filter,
+.folder-name {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+
+.folder-row .text-button {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The row of the meeting actions moves 4px left for its text buttons. The label has no padding of its own. */
+.meeting-actions .folder-choice {
+  margin-left: 4px;
+}
+
+.search-empty {
+  margin: 4px 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.search-snippet {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.search-snippet mark {
+  background: var(--highlight);
+  color: inherit;
+  border-radius: 2px;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+}
+
+.sidebar-settings {
+  border-top: 1px solid var(--line);
+  padding: 10px 18px 12px;
+  font-size: 13px;
+}
+
+.sidebar-settings summary {
+  color: var(--muted);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sidebar-settings[open] summary {
+  margin-bottom: 8px;
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.setting-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.setting select {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+
+.setting-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.model-name {
+  margin: 0 0 2px;
+  font-weight: 500;
+}
+
+.model-progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 6px 0 2px;
+  accent-color: var(--you);
+}
+
+.model-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0 6px -4px;
+}
+
+.model-licence {
+  color: var(--faint);
+}
+
+.scope-setting {
+  min-width: 0;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.scope-setting legend {
+  padding: 0;
+  margin-bottom: 3px;
+}
+
+.scope-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.scope-option input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.auto-enhance {
+  margin: 8px 0;
+  align-items: flex-start;
+}
+
+.sidebar-settings > .scope-option {
+  margin: 6px 0;
+  align-items: flex-start;
+}
+
+.sidebar-settings > .setting-note + .setting-note {
+  margin-top: 4px;
+}
+
+.program-command {
+  display: block;
+  margin: 4px 0;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.program-access {
+  margin-top: 2px;
+}
+
+/* The people of the calendar event: plain text that wraps, not a row of controls. */
+.audio-row.invitees {
+  display: block;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.auto-enhance input {
+  margin-top: 3px;
+}
+
+.app-picker {
+  margin: 4px 0 0 19px;
+}
+
+.app-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 168px;
+  overflow-y: auto;
+}
+
+.app-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.app-state {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.app-picker-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.setting-error {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--error-text);
+}
+
+.now-recording {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 10px;
+  width: calc(100% - 16px);
+  margin: 8px;
+  padding: 7px 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.now-recording:hover {
+  border-color: var(--faint);
+}
+
+.now-recording-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.now-recording-title {
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.now-recording-open {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+/* State marks */
+
+.state-mark {
+  flex: none;
+  position: relative;
+  display: inline-block;
+}
+
+.state-mark.is-recording {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--record);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.state-mark.is-paused {
+  width: 7px;
+  height: 8px;
+  border-left: 2.5px solid currentColor;
+  border-right: 2.5px solid currentColor;
+}
+
+.state-mark.is-private {
+  width: 8px;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 1.5px;
+  background: currentColor;
+}
+
+.state-mark.is-private::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 1px;
+  box-sizing: border-box;
+  width: 6px;
+  height: 4.5px;
+  border: 1.5px solid currentColor;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.meeting-item-title .state-mark,
+.now-recording-state.is-paused,
+.now-recording-state.is-private {
+  color: var(--warn-text);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Main */
+
+.main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty {
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+.meeting {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.meeting-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 18px 28px 14px 96px;
+  border-bottom: 1px solid var(--line);
+}
+
+.meeting-title {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  outline: none;
+  padding: 2px 0;
+}
+
+.meeting-title::placeholder {
+  color: var(--faint);
+}
+
+.banner {
+  margin: 10px 28px 0 96px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.call-prompt {
+  margin: 10px 28px 0 96px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.call-prompt span {
+  flex: 1;
+  min-width: 200px;
+}
+
+.banner.is-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.banner.is-warning {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.meeting-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+/* Record control */
+
+.record {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+
+.record-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 500;
+}
+
+.record-button:hover:not(:disabled) {
+  border-color: var(--faint);
+}
+
+.record-button.span-button {
+  display: inline-grid;
+}
+
+.span-label {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.span-label.is-hidden {
+  visibility: hidden;
+}
+
+.record-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--record);
+}
+
+.stop-square {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.meters {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.meter-label {
+  width: 34px;
+}
+
+.meter-track {
+  width: 84px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 90ms linear;
+}
+
+/* It never wraps, so the head keeps its height when a span starts or ends. */
+.audio-row.capture-row {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+
+.record-status {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.record-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.record-state {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.record-state.is-paused,
+.record-state.is-private {
+  color: var(--warn-text);
+}
+
+.record-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.record-note {
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.model-state.model-ready {
+  color: var(--accent);
+}
+
+.record-badge {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--sidebar);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.record-badge.is-warning {
+  color: var(--warn-text);
+  background: var(--warn-bg);
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  padding: 2px 4px;
+}
+
+.text-button.is-danger {
+  color: var(--error-text);
+}
+
+.text-button.is-confirm {
+  background: var(--error-bg);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.text-button.is-quiet {
+  color: var(--muted);
+}
+
+/* The audio row takes a whole line of the meeting head, under the title. */
+.audio-row {
+  flex-basis: 100%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* One line: a long list of apps shrinks instead of pushing the buttons to a second line. */
+.recorded-row {
+  flex-wrap: nowrap;
+}
+
+/* A text button has 4px of padding, so the row moves left to line its first label up with the rows above. */
+.meeting-actions {
+  margin-left: -4px;
+}
+
+.recorded-row > * {
+  flex: none;
+  white-space: nowrap;
+}
+
+.recorded-row > .audio-scope {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mode-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* A floated legend is laid out as a grid item, so it can sit left of the options. */
+.audio-legend {
+  float: left;
+  grid-row: span 2;
+  align-self: start;
+  padding: 0;
+  font-weight: 500;
+}
+
+.mode-option {
+  grid-column: 2;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.mode-option input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.mode-label {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Notes column: the typed notes and the enhanced note */
+
+.notes-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  padding: 10px 40px 8px 96px;
+  background: var(--bg);
+}
+
+.notes-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 12px;
+  background: transparent;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notes-tabs button[aria-selected="true"] {
+  background: var(--sidebar);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.enhance-intro {
+  max-width: 760px;
+  padding: 24px 40px 24px 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.enhance-intro p {
+  margin: 0;
+}
+
+.primary-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+.enhance-working {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enhance-progress {
+  flex: none;
+  width: 96px;
+  height: 6px;
+  accent-color: var(--accent);
+}
+
+.enhance-spinner {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-soft);
+  border-top-color: var(--accent);
+  animation: enhance-spin 900ms linear infinite;
+}
+
+@keyframes enhance-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enhance-spinner {
+    animation: none;
+    border-color: var(--accent);
+  }
+}
+
+.enhance-bar {
+  max-width: 760px;
+  padding: 6px 40px 0 96px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.template-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.template-choice select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.enhanced-panel > .setting-error {
+  padding: 6px 40px 0 96px;
+}
+
+/* The enhanced note ends where its sources start, so it does not get the tall empty end of the typed notes. */
+.enhanced-panel .notepad {
+  padding-bottom: 24px;
+}
+
+.enhanced-panel .notepad-doc {
+  min-height: 0;
+}
+
+.source-list {
+  position: sticky;
+  bottom: 0;
+  max-width: 760px;
+  margin: 0 40px 0 96px;
+  padding: 10px 0 14px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 13px;
+}
+
+.source-list-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.source-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.source-where {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+button.source-where {
+  color: var(--accent);
+}
+
+.source-list > .setting-note {
+  margin-top: 6px;
+}
+
+/* Notepad */
+
+.notes-pane {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.notepad {
+  max-width: 760px;
+  padding: 24px 40px 120px 96px;
+}
+
+.notepad-doc {
+  position: relative;
+  outline: none;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 60vh;
+}
+
+.notepad-doc p {
+  margin: 0 0 6px;
+}
+
+.notepad-doc h1,
+.notepad-doc h2,
+.notepad-doc h3 {
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin: 18px 0 6px;
+}
+
+.notepad-doc h1 {
+  font-size: 20px;
+}
+
+.notepad-doc h2 {
+  font-size: 17px;
+}
+
+.notepad-doc h3 {
+  font-size: 15px;
+}
+
+.notepad-doc ul,
+.notepad-doc ol {
+  padding-left: 22px;
+  margin: 0 0 6px;
+}
+
+.notepad-doc li p {
+  margin: 0 0 2px;
+}
+
+.notepad-doc p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--faint);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.notepad-doc .is-evidence-active > p,
+.notepad-doc p.is-evidence-active,
+.notepad-doc h1.is-evidence-active,
+.notepad-doc h2.is-evidence-active,
+.notepad-doc h3.is-evidence-active {
+  background: var(--highlight);
+  border-radius: 4px;
+}
+
+/* The chip is absolutely positioned against .notepad-doc, so every chip lines up in one left gutter. */
+.evidence-chip {
+  position: absolute;
+  left: -72px;
+  width: 52px;
+  margin-top: 3px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  background: var(--sidebar);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.evidence-chip:hover,
+.evidence-chip.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Transcript */
+
+.transcript-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.pane-title {
+  padding: 14px 18px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.transcript {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 10px 24px;
+}
+
+.transcript-empty {
+  color: var(--faint);
+  padding: 8px;
+  font-size: 13px;
+}
+
+.segment {
+  padding: 6px 8px;
+  border-radius: 8px;
+  transition: background 200ms;
+}
+
+.segment.is-highlighted {
+  background: var(--highlight);
+}
+
+.segment.is-found {
+  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--accent-soft);
+}
+
+.segment-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.segment-speaker {
+  font-weight: 600;
+}
+
+.segment-mic .segment-speaker {
+  color: var(--you);
+}
+
+.segment-system .segment-speaker {
+  color: var(--them);
+}
+
+button.segment-speaker {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: text;
+}
+
+button.segment-speaker:hover,
+button.segment-speaker:focus-visible {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.segment-speaker-input {
+  width: 14ch;
+  border: 0;
+  border-bottom: 1px solid var(--them);
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  outline: none;
+}
+
+.segment-time {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.segment-text {
+  margin: 1px 0 0;
+  font-size: 13.5px;
+}
+
+.segment.is-echo {
+  opacity: 0.4;
+}
+
+.segment.is-echo .segment-text {
+  font-size: 12px;
+}
+
+.segment-source {
+  margin-left: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 11px;
+  color: var(--accent);
+  visibility: hidden;
+}
+
+.segment:hover .segment-source,
+.segment.is-highlighted .segment-source,
+.segment-source:focus-visible {
+  visibility: visible;
+}
+
+.segment-echo {
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.segment.is-provisional .segment-text {
+  color: var(--faint);
+  font-style: italic;
+}
+
+.transcript-gap {
+  margin: 6px 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.transcript-span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--sidebar);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.transcript-span.is-open {
+  color: var(--warn-text);
+  background: var(--warn-bg);
+}
+
+.meeting-loading {
+  flex: 1;
+}
+
+/* The chat: questions to the notes model, each answer with the lines that it cites. */
+.ask-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* The same column as the notes. */
+  padding: 12px 40px 24px 96px;
+}
+
+.ask-turns {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ask-question {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.ask-scope {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.ask-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ask-statement {
+  margin: 0 0 10px;
+}
+
+.ask-statement p {
+  margin: 0 0 4px;
+}
+
+.ask-line {
+  display: block;
+  border: 0;
+  background: transparent;
+  padding: 1px 0;
+  font-size: 12px;
+  color: var(--accent);
+  text-align: left;
+}
+
+.ask-form {
+  display: flex;
+  gap: 8px;
+}
+
+.ask-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 6px 10px;
+  font: inherit;
+}
+
+.ask-scopes {
+  display: flex;
+  gap: 16px;
+}

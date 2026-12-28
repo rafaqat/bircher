@@ -1,0 +1,50 @@
+# kind	query	gold lines: `meeting: words of the line`, with ` | ` between two lines
+keyword	cloud bill	budget: the cloud bill went up again
+keyword	reserved instances	budget: switch the database to reserved instances
+keyword	headcount sheet	budget: update the headcount sheet
+keyword	board meeting date	budget: The board meeting is on September 4 | budget: September 4, yes
+keyword	single sign-on	customer-call: requires single sign-on
+keyword	audit log export	customer-call: export could include the audit log
+keyword	procurement deadline	customer-call: procurement deadline is June 30
+keyword	offer letter	hiring: prepare the offer letter
+keyword	Sofia offer	hiring: We make Sofia an offer
+keyword	free tier limit	product-sync: The free tier is three projects | product-sync: agree on the free tier limit
+keyword	onboarding docs	product-sync: update the onboarding docs
+keyword	staging certificate	standup: The certificate for staging expired | standup: renew the staging certificate
+keyword	payments migration	standup: The payments migration ran last night
+keyword	tablet layout	traps: we drop the tablet layout | traps: we keep the tablet layout | traps: about the tablet layout
+keyword	depot north	vendor: No depot in the north
+keyword	price per parcel	vendor: four twenty per parcel, right | vendor: Four twenty per parcel. Confirmed
+keyword	Lisbon	one-on-one: four days in Lisbon
+keyword	audio permission prompt	launch-review: audio permission prompt on older Macs
+keyword	Ask Sam	customer-call: Ask Sam whether SSO can make Q3
+keyword	happy with support	customer-call: They seemed happy with support overall
+inflected	renewing the design tool	budget: The design tool renewal
+inflected	extending contractors	budget: We extend both of them through the end of the year
+inflected	expired certificates	standup: The certificate for staging expired
+inflected	flaky test	standup: integration tests are so flaky
+inflected	candidate starting date	hiring: Do we know when she could start | hiring: ask about the start date
+inflected	next day deliveries	vendor: We need next day delivery | vendor: we can do next day for two of them
+inflected	cache dependencies	traps: caching the dependencies
+inflected	rolling back the migration	standup: Then we don't roll back | standup: we should roll back the migration
+inflected	login crashes	traps: the crash on the login screen
+paraphrase	how much money do we have this quarter	budget: We have 240 thousand in total
+paraphrase	hosting costs	budget: the cloud bill went up again
+paraphrase	team retreat	budget: And the offsite | budget: It depends on what's left after the cloud bill
+paraphrase	log in with company accounts	customer-call: requires single sign-on
+paraphrase	when must the paperwork be signed	customer-call: procurement deadline is June 30
+paraphrase	salary higher than the range	hiring: go above the band for her
+paraphrase	who is responsible for prices	product-sync: not decided who owns pricing | launch-review: not decided who owns pricing
+paraphrase	launch postponed	product-sync: move the beta to March 15 | launch-review: move the beta to March fifteenth
+paraphrase	outage after the deploy	standup: We saw error rates go up | standup: Two percent of checkouts failed
+paraphrase	who is on holiday	standup: I'm out from the 12th to the 16th
+paraphrase	app store submission day	traps: so we submit on the 14th
+paraphrase	warehouse location	vendor: No depot in the north | vendor: we don't have a depot there yet
+paraphrase	trial period	vendor: start with the two cities as a pilot
+paraphrase	newborn sleep	one-on-one: The baby is not sleeping much
+paraphrase	vacation in Portugal	one-on-one: four days in Lisbon
+none	kubernetes upgrade	-
+none	GDPR data request	-
+none	quarterly OKR review	-
+none	patent filing	-
+none	office parking	-

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Bircher records your microphone so it can transcribe what you say in a meeting. Audio stays on this Mac.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Bircher records the meeting audio from other apps so it can transcribe what others say. Audio stays on this Mac.</string>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>Bircher reads the calendar event that runs now, so a new meeting gets its title and the names of its people. Bircher changes nothing in the calendar, and the event stays on this Mac.</string>
+</dict>
+</plist>

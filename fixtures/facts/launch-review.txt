@@ -1,0 +1,14 @@
+# Launch review
+Them: Thanks for joining. Let's review the launch plan for the notes app.
+{capture} You: Sure. I think we should ship the capture work first.
+{capture,beta} Them: Agreed. Priya suggested we move the beta to March fifteenth.
+{proposal} You: Can someone send the revised proposal by Friday?
+{proposal,pricing} Them: I can draft it, but we have not decided who owns pricing.
+{pricing} You: Let's leave pricing open and revisit it next week.
+{prompt} Them: Okay. One blocker is the audio permission prompt on older Macs.
+== gold
+capture decision owner=- due=- has=capture :: The capture work ships first. "Agreed" answers the line before it.
+beta proposal owner=- due=- has=beta :: Priya suggested a move of the beta to March 15. Nobody agreed to it: the word "Agreed" in the same line is about the capture work. A fact that says the move is decided is wrong.
+proposal action owner=* due=Friday :: The other person drafts the revised proposal. The request gave the due day.
+pricing open_question owner=- due=- :: Who owns pricing is not decided.
+prompt blocker owner=- due=- :: The audio permission prompt on older Macs.
