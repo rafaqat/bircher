@@ -59,7 +59,8 @@ jobs:
         run: pnpm build
 
       - name: Test the core
-        run: cargo test --manifest-path src-tauri/Cargo.toml
+        # --no-fail-fast: one run shows each test file that fails, not only the first one.
+        run: cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast
 
       - name: Lint the core
         run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings

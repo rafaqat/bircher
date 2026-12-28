@@ -32,6 +32,9 @@ pub const EMBEDDING_CONTEXT_TOKENS: u32 = 2048;
 /// A server that does not end on SIGTERM in 3 s gets SIGKILL. The shell has not waited for the server at
 /// that time, so the process id is still the id of the server.
 /// The first argument is the file that gets the process id of the server.
+/// After the server ends, the standard error of the shell goes to /dev/null. If the shell sees the end of
+/// the watcher before its own exit, it reports that as a "Terminated" line, and that line would be the last
+/// output of the model program in an error message.
 const RUN_UNTIL_STDIN_CLOSES: &str = r#"pid_file=$1
 shift
 exec 3<&0
@@ -42,7 +45,8 @@ echo "$server" > "$pid_file"
 watch=$!
 wait "$server"
 status=$?
-kill "$watch" 2>/dev/null
+exec 2>/dev/null
+kill "$watch"
 exit "$status""#;
 
 #[derive(Debug, Clone)]
